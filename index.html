@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lale Apartmanı — Daire Turu (Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=14">
+</head>
+<body data-frames="kare.json" data-daire="daire.json" data-plan="plan.json" data-units="daireler.json">
+
+  <header class="topbar">
+    <span class="brand">Lale<span>Apartmanı</span></span>
+    <div class="topbar-right">
+      <div class="time-toggle" id="timeToggle" role="group" aria-label="Turun zamanı">
+        <button type="button" data-time="gunduz" aria-pressed="true">Gündüz</button>
+        <button type="button" data-time="aksam" aria-pressed="false">Akşam</button>
+      </div>
+      <a class="topbar-cta" href="#daire">Daire planı</a>
+    </div>
+  </header>
+
+  <div class="loader" id="loader" aria-live="polite">
+    <div class="loader-inner">
+      <span class="loader-label">Daireniz hazırlanıyor</span>
+      <div class="loader-bar"><i id="loaderBar"></i></div>
+      <span class="loader-pct" id="loaderPct">0%</span>
+    </div>
+  </div>
+
+  <section class="tour" id="tour">
+    <div class="stage">
+      <canvas id="canvas" aria-label="Sokaktan başlayıp balkondan daireye giren ve odaları gezen kesintisiz tur"></canvas>
+      <div class="vignette"></div>
+
+      <div class="cap cap-hero" data-in="0" data-out="0.09">
+        <p class="eyebrow">Kentsel dönüşüm projesi · Teslim hali turu</p>
+        <h1>Sokağınız aynı.<br><em>Eviniz yepyeni.</em></h1>
+        <div class="hero-actions">
+          <button class="btn btn-sm" type="button" id="openSelector" aria-expanded="false">Daireleri incele</button>
+          <p class="scroll-hint"><span></span>ya da gezmek için kaydırın</p>
+        </div>
+      </div>
+
+      <div class="cap cap-left" data-in="0.115" data-out="0.255">
+        <p class="eyebrow">Bina</p>
+        <h2>Zemin + 6 kat · 12 daire</h2>
+        <ul class="facts">
+          <li>Güncel deprem yönetmeliğine uygun betonarme</li>
+          <li>Her dairede balkon</li>
+          <li>Zemin katta ticari alan</li>
+        </ul>
+      </div>
+
+      <div class="cap cap-right" data-in="0.27" data-out="0.35">
+        <p class="eyebrow">2. kat · 2+1 · Daire 3</p>
+        <h2>Dairenize hoş geldiniz</h2>
+        <p><span data-total="net_m2">112</span> m² net kullanım alanı</p>
+      </div>
+
+      <div class="cap cap-left" data-room="salon" data-in="0.39" data-out="0.49">
+        <p class="eyebrow">Salon</p>
+        <h2 class="m2">29,9 m²</h2>
+        <p class="olcu">6,80 × 4,60 m</p>
+        <p>Balkona açılan sürgü kapı, mutfağa geniş geçiş.</p>
+      </div>
+
+      <div class="cap cap-right" data-room="mutfak" data-in="0.52" data-out="0.60">
+        <p class="eyebrow">Mutfak</p>
+        <h2 class="m2">17,7 m²</h2>
+        <p class="olcu">5,20 × 3,60 m</p>
+        <p>L tezgah, ankastre fırın, ocak ve davlumbaz teslim edilir.</p>
+      </div>
+
+      <div class="cap cap-left" data-room="banyo" data-in="0.645" data-out="0.715">
+        <p class="eyebrow">Banyo</p>
+        <h2 class="m2">8,3 m²</h2>
+        <p class="olcu">3,60 × 2,50 m</p>
+        <p>Asma klozet, duşakabin, lavabo dolabı, havlupan.</p>
+      </div>
+
+      <div class="cap cap-right" data-room="yatak2" data-in="0.755" data-out="0.815">
+        <p class="eyebrow">Yatak odası</p>
+        <h2 class="m2">14,6 m²</h2>
+        <p class="olcu">3,80 × 4,10 m</p>
+        <p>Arka cepheye bakan sakin oda, giyinme odasına geçiş.</p>
+      </div>
+
+      <div class="cap cap-left" data-room="giyinme" data-in="0.83" data-out="0.875">
+        <p class="eyebrow">Giyinme odası</p>
+        <h2 class="m2">5,2 m²</h2>
+        <p class="olcu">3,60 × 1,60 m</p>
+        <p>Gömme dolap, raf ve askı sistemi teslim edilir.</p>
+      </div>
+
+      <div class="cap cap-right" data-room="ebeveyn" data-in="0.935" data-out="1.01">
+        <p class="eyebrow">Ebeveyn yatak odası</p>
+        <h2 class="m2">17,8 m²</h2>
+        <p class="olcu">4,60 × 4,10 m</p>
+        <p>Parke zemin, panel radyatör, iki cepheden pencere.</p>
+      </div>
+
+      <aside class="unit-panel" id="unitPanel" hidden aria-live="polite">
+        <button class="up-close" id="upClose" type="button" aria-label="Kapat">×</button>
+        <p class="eyebrow" id="upMeta"></p>
+        <h2 id="upTitle"></h2>
+        <span class="badge" id="upStatus"></span>
+        <p class="up-note" id="upNote"></p>
+        <div class="up-plan" id="upPlan"></div>
+        <div class="up-actions">
+          <button class="btn btn-sm" type="button" id="upTour">Turu izle</button>
+          <a class="btn btn-sm btn-ghost" href="#daire">Ölçüler</a>
+        </div>
+      </aside>
+
+      <nav class="rail" aria-label="Tur bölümleri"><ol id="rail"></ol></nav>
+      <div class="progress"><i id="progress"></i></div>
+    </div>
+  </section>
+
+  <section class="after" id="daire">
+    <div class="after-inner">
+      <p class="eyebrow">Teslim edilecek daireniz</p>
+      <h2>Ne alacağınızı<br>metrekaresiyle bilin.</h2>
+      <p class="lead">Gördüğünüz tur, binanın 3D modelinden üretildi. Ölçüler aynı modelden okunuyor.</p>
+      <div class="after-grid">
+        <div><strong>2+1</strong><span>2. kat</span></div>
+        <div><strong data-total="net_m2">112</strong><span>m² net</span></div>
+        <div><strong>2027</strong><span>teslim</span></div>
+      </div>
+      <figure class="big-plan">
+        <div id="bigPlan"></div>
+        <figcaption>Kat planı · 2. kat, A dairesi · ölçüler net alandır</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table class="rooms">
+          <thead><tr><th>Mahal</th><th>Ölçü</th><th>Alan</th></tr></thead>
+          <tbody id="roomTable"></tbody>
+        </table>
+      </div>
+      <h3 class="sub">Teslim standartları</h3>
+      <div class="spec-grid">
+        <div><strong>Zemin</strong><span>Odalarda laminat parke, ıslak hacimlerde 60×60 seramik</span></div>
+        <div><strong>Duvar</strong><span>Saten boya; banyoda tavana kadar seramik</span></div>
+        <div><strong>Mutfak</strong><span>L tezgah, ankastre fırın, ocak, davlumbaz, evye ve batarya</span></div>
+        <div><strong>Banyo</strong><span>Asma klozet, lavabo dolabı, ayna, duşakabin, havlupan</span></div>
+        <div><strong>Doğrama</strong><span>Isı yalıtımlı alüminyum doğrama, mermer denizlik</span></div>
+        <div><strong>Isıtma</strong><span>Kombi, panel radyatör, tavan spotları, priz ve anahtarlar</span></div>
+      </div>
+      <a class="btn" href="#tour">Turu baştan izle</a>
+      <p class="note">Bu sayfa bir demodur. Proje, daire planı ve ölçüler örnektir; görseller Blender ile üretilmiş temsilî renderlardır. <a href="tanitim.html">Bu turu kendi projeniz için ister misiniz? Nasıl çalıştığını görün.</a></p>
+    </div>
+  </section>
+
+  <script src="app.js?v=20"></script>
+</body>
+</html>

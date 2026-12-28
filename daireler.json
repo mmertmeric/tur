@@ -1,0 +1,23 @@
+{
+  "_aciklama": "Daire durumları. 'durum' alanını değiştirerek sitedeki daire seçiciyi güncelleyin. Değerler: hak-sahibi, satista, rezerve, satildi. 'tur': true olan daire turda gezilen örnek dairedir.",
+  "durumlar": {
+    "satista": "Satışta",
+    "rezerve": "Rezerve",
+    "hak-sahibi": "Hak sahibine ait",
+    "satildi": "Satıldı"
+  },
+  "daireler": [
+    { "no": 1,  "kat": 1, "blok": "A", "durum": "hak-sahibi" },
+    { "no": 2,  "kat": 1, "blok": "B", "durum": "hak-sahibi" },
+    { "no": 3,  "kat": 2, "blok": "A", "durum": "satista", "tur": true, "not": "Turda gezdiğiniz daire." },
+    { "no": 4,  "kat": 2, "blok": "B", "durum": "hak-sahibi" },
+    { "no": 5,  "kat": 3, "blok": "A", "durum": "hak-sahibi" },
+    { "no": 6,  "kat": 3, "blok": "B", "durum": "satildi" },
+    { "no": 7,  "kat": 4, "blok": "A", "durum": "rezerve" },
+    { "no": 8,  "kat": 4, "blok": "B", "durum": "hak-sahibi" },
+    { "no": 9,  "kat": 5, "blok": "A", "durum": "satista" },
+    { "no": 10, "kat": 5, "blok": "B", "durum": "hak-sahibi" },
+    { "no": 11, "kat": 6, "blok": "A", "durum": "satista", "not": "En üst kat, geniş manzara." },
+    { "no": 12, "kat": 6, "blok": "B", "durum": "satildi" }
+  ]
+}

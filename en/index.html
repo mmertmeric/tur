@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tulip House — Apartment Walkthrough (Demo)</title>
+  <meta name="description" content="Demo: a scroll-driven apartment walkthrough. One continuous camera move from the street, over the balcony, through every room, with real dimensions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=14">
+</head>
+<body data-base="../" data-frames="../kare.json" data-daire="../daire.json" data-plan="../plan.json" data-units="../daireler.json">
+
+  <header class="topbar">
+    <span class="brand">Tulip<span>House</span></span>
+    <div class="topbar-right">
+      <div class="time-toggle" id="timeToggle" role="group" aria-label="Time of day">
+        <button type="button" data-time="gunduz" aria-pressed="true">Day</button>
+        <button type="button" data-time="aksam" aria-pressed="false">Evening</button>
+      </div>
+      <a class="topbar-cta" href="#daire">Floor plan</a>
+    </div>
+  </header>
+
+  <div class="loader" id="loader" aria-live="polite">
+    <div class="loader-inner">
+      <span class="loader-label">Preparing your apartment</span>
+      <div class="loader-bar"><i id="loaderBar"></i></div>
+      <span class="loader-pct" id="loaderPct">0%</span>
+    </div>
+  </div>
+
+  <section class="tour" id="tour">
+    <div class="stage">
+      <canvas id="canvas" aria-label="A continuous tour that starts on the street, enters the apartment over the balcony and walks through every room"></canvas>
+      <div class="vignette"></div>
+
+      <div class="cap cap-hero" data-in="0" data-out="0.09">
+        <p class="eyebrow">New-build residence · As-delivered walkthrough</p>
+        <h1>Same street.<br><em>A brand-new home.</em></h1>
+        <div class="hero-actions">
+          <button class="btn btn-sm" type="button" id="openSelector" aria-expanded="false">Browse the units</button>
+          <p class="scroll-hint"><span></span>or scroll to walk through</p>
+        </div>
+      </div>
+
+      <div class="cap cap-left" data-in="0.115" data-out="0.255">
+        <p class="eyebrow">The building</p>
+        <h2>Ground + 6 floors · 12 apartments</h2>
+        <ul class="facts">
+          <li>Reinforced concrete frame to current seismic code</li>
+          <li>A balcony for every apartment</li>
+          <li>Retail unit on the ground floor</li>
+        </ul>
+      </div>
+
+      <div class="cap cap-right" data-in="0.27" data-out="0.35">
+        <p class="eyebrow">2nd floor · 2-bed · Apartment 3</p>
+        <h2>Welcome to your apartment</h2>
+        <p><span data-total="net_m2">112</span> m² net internal area</p>
+      </div>
+
+      <div class="cap cap-left" data-room="salon" data-in="0.39" data-out="0.49">
+        <p class="eyebrow">Living room</p>
+        <h2 class="m2">29,9 m²</h2>
+        <p class="olcu">6,80 × 4,60 m</p>
+        <p>Sliding door to the balcony, wide opening to the kitchen.</p>
+      </div>
+
+      <div class="cap cap-right" data-room="mutfak" data-in="0.52" data-out="0.60">
+        <p class="eyebrow">Kitchen</p>
+        <h2 class="m2">17,7 m²</h2>
+        <p class="olcu">5,20 × 3,60 m</p>
+        <p>L-shaped worktop; built-in oven, hob and extractor included.</p>
+      </div>
+
+      <div class="cap cap-left" data-room="banyo" data-in="0.645" data-out="0.715">
+        <p class="eyebrow">Bathroom</p>
+        <h2 class="m2">8,3 m²</h2>
+        <p class="olcu">3,60 × 2,50 m</p>
+        <p>Wall-hung WC, shower enclosure, vanity unit, towel radiator.</p>
+      </div>
+
+      <div class="cap cap-right" data-room="yatak2" data-in="0.755" data-out="0.815">
+        <p class="eyebrow">Bedroom</p>
+        <h2 class="m2">14,6 m²</h2>
+        <p class="olcu">3,80 × 4,10 m</p>
+        <p>A quiet room on the rear side, with access to the dressing room.</p>
+      </div>
+
+      <div class="cap cap-left" data-room="giyinme" data-in="0.83" data-out="0.875">
+        <p class="eyebrow">Dressing room</p>
+        <h2 class="m2">5,2 m²</h2>
+        <p class="olcu">3,60 × 1,60 m</p>
+        <p>Fitted wardrobes, shelving and hanging rails included.</p>
+      </div>
+
+      <div class="cap cap-right" data-room="ebeveyn" data-in="0.935" data-out="1.01">
+        <p class="eyebrow">Master bedroom</p>
+        <h2 class="m2">17,8 m²</h2>
+        <p class="olcu">4,60 × 4,10 m</p>
+        <p>Wood flooring, panel radiator, windows on two sides.</p>
+      </div>
+
+      <aside class="unit-panel" id="unitPanel" hidden aria-live="polite">
+        <button class="up-close" id="upClose" type="button" aria-label="Close">×</button>
+        <p class="eyebrow" id="upMeta"></p>
+        <h2 id="upTitle"></h2>
+        <span class="badge" id="upStatus"></span>
+        <p class="up-note" id="upNote"></p>
+        <div class="up-plan" id="upPlan"></div>
+        <div class="up-actions">
+          <button class="btn btn-sm" type="button" id="upTour">Watch the tour</button>
+          <a class="btn btn-sm btn-ghost" href="#daire">Dimensions</a>
+        </div>
+      </aside>
+
+      <nav class="rail" aria-label="Tour sections"><ol id="rail"></ol></nav>
+      <div class="progress"><i id="progress"></i></div>
+    </div>
+  </section>
+
+  <section class="after" id="daire">
+    <div class="after-inner">
+      <p class="eyebrow">The apartment you will receive</p>
+      <h2>Know what you are buying,<br>down to the square metre.</h2>
+      <p class="lead">The tour you just watched was rendered from the building's 3D model. The dimensions are read from the same model.</p>
+      <div class="after-grid">
+        <div><strong>2-bed</strong><span>2nd floor</span></div>
+        <div><strong data-total="net_m2">112</strong><span>m² net</span></div>
+        <div><strong>2027</strong><span>completion</span></div>
+      </div>
+      <figure class="big-plan">
+        <div id="bigPlan"></div>
+        <figcaption>Floor plan · 2nd floor, unit A · dimensions are net internal</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table class="rooms">
+          <thead><tr><th>Room</th><th>Dimensions</th><th>Area</th></tr></thead>
+          <tbody id="roomTable"></tbody>
+        </table>
+      </div>
+      <h3 class="sub">Specification</h3>
+      <div class="spec-grid">
+        <div><strong>Floors</strong><span>Laminate flooring in rooms, 60×60 porcelain tiles in wet areas</span></div>
+        <div><strong>Walls</strong><span>Satin paint; full-height tiling in the bathroom</span></div>
+        <div><strong>Kitchen</strong><span>L-shaped worktop, built-in oven, hob, extractor, sink and mixer tap</span></div>
+        <div><strong>Bathroom</strong><span>Wall-hung WC, vanity unit, mirror, shower enclosure, towel radiator</span></div>
+        <div><strong>Windows</strong><span>Thermally broken aluminium frames, marble sills</span></div>
+        <div><strong>Heating &amp; electrics</strong><span>Combi boiler, panel radiators, ceiling spotlights, sockets and switches</span></div>
+      </div>
+      <a class="btn" href="#tour">Watch the tour again</a>
+      <p class="note">This page is a demo. The project, floor plan and dimensions are examples; the images are illustrative renders. <a href="studio.html">Want this for your development? See how it works.</a></p>
+    </div>
+  </section>
+
+  <script src="../app.js?v=20"></script>
+</body>
+</html>

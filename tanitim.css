@@ -1,0 +1,101 @@
+/* Tanıtım (satış) sayfası — style.css'teki renk ve yazı tiplerini kullanır */
+.t-page { background: var(--bg); }
+.t-wrap { max-width: 1160px; margin: 0 auto; padding-inline: clamp(16px, 5vw, 56px); }
+.t-section { padding-block: clamp(72px, 12vh, 140px); }
+.t-section + .t-section { border-top: 1px solid rgba(244,239,231,.08); }
+.t-h2 { font: 300 clamp(2rem, 4.6vw, 3.6rem)/1.05 var(--serif); margin: 0 0 18px; letter-spacing: -.01em; }
+.t-h2 em { font-style: italic; color: var(--accent); }
+.t-lead { font-size: clamp(1.02rem, 1.6vw, 1.2rem); color: var(--ink-dim); max-width: 40em; margin: 0 0 40px; }
+
+/* hero */
+.t-hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
+.t-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.t-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15,14,12,.96) 8%, rgba(15,14,12,.55) 45%, rgba(15,14,12,.15) 75%, rgba(15,14,12,.5) 100%);
+}
+.t-hero-inner { position: relative; z-index: 1; padding-block: 140px clamp(56px, 10vh, 110px); }
+.t-hero h1 { font: 300 clamp(2.6rem, 7vw, 5.8rem)/1.02 var(--serif); margin: 0 0 22px; max-width: 13em; letter-spacing: -.015em; }
+.t-hero h1 em { font-style: italic; color: var(--accent); }
+.t-hero p { font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: var(--ink-dim); max-width: 34em; margin: 0 0 34px; }
+.t-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.t-proof { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(244,239,231,.15);
+  font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+.t-proof b { color: var(--accent); font-weight: 600; }
+
+/* problem kartları */
+.t-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.t-card { background: #15130f; border: 1px solid rgba(244,239,231,.1); border-radius: 14px; padding: 26px 24px 28px; }
+.t-card .n { font: 300 2.4rem/1 var(--serif); color: var(--accent); display: block; margin-bottom: 18px; }
+.t-card h3 { font: 500 1.15rem/1.3 var(--sans); margin: 0 0 10px; }
+.t-card p { margin: 0; color: var(--ink-dim); }
+
+/* özellik satırları */
+.t-feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
+.t-feature + .t-feature { margin-top: clamp(64px, 10vh, 120px); }
+.t-feature.rev { grid-template-columns: 1fr 1.15fr; }
+.t-feature.rev .t-media { order: 2; }
+.t-media { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #1a1814;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); }
+.t-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.t-media svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.t-media .tag { position: absolute; left: 14px; bottom: 14px; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  background: rgba(15,14,12,.7); backdrop-filter: blur(6px); padding: 7px 11px; border-radius: 999px; }
+.t-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.t-duo img { aspect-ratio: auto; height: 100%; }
+.t-feature h3 { font: 300 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--serif); margin: 0 0 14px; }
+.t-feature p { color: var(--ink-dim); margin: 0 0 16px; }
+.t-feature ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; color: var(--ink-dim); }
+.t-feature li::before { content: "— "; color: var(--accent); }
+.sel-unit text { font-size: 22px !important; }
+.sel-unit polygon { stroke-width: 2.5 !important; }
+
+/* süreç */
+.t-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; counter-reset: s; }
+.t-step { position: relative; padding: 24px 22px; border-radius: 14px; border: 1px solid rgba(244,239,231,.1); }
+.t-step::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: 300 1.1rem var(--serif); color: var(--accent); display: block; margin-bottom: 14px; }
+.t-step h3 { font: 500 1.05rem/1.3 var(--sans); margin: 0 0 8px; }
+.t-step p { margin: 0; color: var(--ink-dim); font-size: .95rem; }
+.t-step .sure { display: inline-block; margin-top: 12px; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); opacity: .7; }
+
+/* paketler */
+.t-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; align-items: stretch; }
+.t-price { display: flex; flex-direction: column; background: #15130f; border: 1px solid rgba(244,239,231,.12); border-radius: 18px; padding: 30px 26px; }
+.t-price.pop { border-color: var(--accent); background: linear-gradient(180deg, rgba(216,178,122,.09), #15130f 40%); position: relative; }
+.t-price.pop::before { content: "Önerilen"; position: absolute; top: -12px; left: 24px; font-size: .7rem; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; background: var(--accent); color: #16130e; padding: 5px 10px; border-radius: 999px; }
+.t-price h3 { font: 500 1.1rem var(--sans); margin: 0 0 6px; }
+.t-price .for { color: var(--ink-dim); font-size: .92rem; margin: 0 0 22px; min-height: 2.8em; }
+.t-price .amt { font: 300 2.6rem/1 var(--serif); margin: 0 0 4px; }
+.t-price .amt small { font: 400 .9rem var(--sans); color: var(--ink-dim); margin-left: 4px; }
+.t-price .vat { font-size: .78rem; color: rgba(244,239,231,.5); margin: 0 0 22px; }
+.t-price ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; flex: 1; align-content: start; }
+.t-price li { padding-left: 24px; position: relative; color: var(--ink-dim); font-size: .95rem; }
+.t-price li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); }
+.t-price .btn { text-align: center; }
+.t-note { margin-top: 18px; font-size: .85rem; color: rgba(244,239,231,.5); }
+
+/* SSS */
+.t-faq { max-width: 820px; }
+.t-faq details { border-top: 1px solid rgba(244,239,231,.12); }
+.t-faq details:last-child { border-bottom: 1px solid rgba(244,239,231,.12); }
+.t-faq summary { cursor: pointer; list-style: none; padding: 20px 36px 20px 0; position: relative; font-weight: 500; font-size: 1.05rem; }
+.t-faq summary::-webkit-details-marker { display: none; }
+.t-faq summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font: 300 1.6rem var(--serif); color: var(--accent); transition: transform .2s; }
+.t-faq details[open] summary::after { transform: rotate(45deg); }
+.t-faq details p { margin: 0 0 22px; color: var(--ink-dim); max-width: 44em; }
+
+/* iletişim */
+.t-contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+.t-contact dl { margin: 0; display: grid; gap: 18px; }
+.t-contact dt { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.t-contact dd { margin: 0; font-size: 1.1rem; }
+.t-contact dd a { color: var(--ink); }
+.t-foot { padding-block: 36px; border-top: 1px solid rgba(244,239,231,.08); font-size: .82rem; color: rgba(244,239,231,.45); }
+
+@media (max-width: 820px) {
+  .t-feature, .t-feature.rev, .t-contact { grid-template-columns: 1fr; }
+  .t-feature.rev .t-media { order: 0; }
+}
+
+html[lang="en"] .t-price.pop::before { content: "Recommended"; }

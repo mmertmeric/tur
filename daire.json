@@ -1,0 +1,64 @@
+{
+  "daire": "2+1, 2. kat",
+  "brut_m2": 120.0,
+  "net_m2": 112.5,
+  "odalar": [
+    {
+      "id": "salon",
+      "ad": "Salon",
+      "en": 6.8,
+      "boy": 4.6,
+      "m2": 29.9
+    },
+    {
+      "id": "mutfak",
+      "ad": "Mutfak",
+      "en": 5.2,
+      "boy": 3.6,
+      "m2": 17.7
+    },
+    {
+      "id": "antre",
+      "ad": "Antre",
+      "en": 5.2,
+      "boy": 2.3,
+      "m2": 11.1
+    },
+    {
+      "id": "koridor",
+      "ad": "Koridor",
+      "en": 6.8,
+      "boy": 1.3,
+      "m2": 7.9
+    },
+    {
+      "id": "ebeveyn",
+      "ad": "Ebeveyn yatak odası",
+      "en": 4.6,
+      "boy": 4.1,
+      "m2": 17.8
+    },
+    {
+      "id": "yatak2",
+      "ad": "Yatak odası",
+      "en": 3.8,
+      "boy": 4.1,
+      "m2": 14.6
+    },
+    {
+      "id": "banyo",
+      "ad": "Banyo",
+      "en": 3.6,
+      "boy": 2.5,
+      "m2": 8.3
+    },
+    {
+      "id": "giyinme",
+      "ad": "Giyinme odası",
+      "en": 3.6,
+      "boy": 1.6,
+      "m2": 5.2
+    }
+  ],
+  "kare": 460
+}
